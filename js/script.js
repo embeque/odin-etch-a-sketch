@@ -36,9 +36,13 @@ function changeCSS(size){
     });
 }
 
+function colorRandom(){
+    return Math.random()*256
+}
+
 container.addEventListener('mouseover', (e)=>{
     // console.log(e.target);
-    e.target.style.backgroundColor = 'red';
+    e.target.style.backgroundColor = 'rgba('+colorRandom()+', '+colorRandom()+', '+colorRandom()+', 1';
 });
 
 // extra
