@@ -42,7 +42,24 @@ function colorRandom(){
 
 container.addEventListener('mouseover', (e)=>{
     // console.log(e.target);
-    e.target.style.backgroundColor = 'rgba('+colorRandom()+', '+colorRandom()+', '+colorRandom()+', 1';
+    // value = e.target.style.backgroundColor;
+    // console.dir(e.target.style)
+    let element = e.target;
+    let style = window.getComputedStyle(element);
+    let value = style.backgroundColor;
+    // console.log(value);
+
+    const values = value.match(/\d+(\.\d+)?/g); 
+    const r = parseInt(values[0]);
+    const g = parseInt(values[1]);
+    const b = parseInt(values[2]);
+    let a = parseFloat(values[3] || 1); // Defaults to 1 if it was just "rgb()"
+
+    a += 0.1;
+
+    // console.log(value.substring());
+    e.target.style.backgroundColor = 'rgba('+colorRandom()+', '+colorRandom()+', '+colorRandom()+', ' + a;
+    console.log(value);
 });
 
 // extra
