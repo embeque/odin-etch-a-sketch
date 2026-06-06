@@ -9,7 +9,19 @@
 </head>
 <body>
     <button id="grid">Change Grid</button>
-    <main id="container">
+    <div id="randomdiv">
+        <input type="checkbox" id="random" name="randombox" value="random">
+        <label for="random">Random</label>
+    </div>
+    <div id="selectColor">
+        <select name="color" id="select">
+            <option value="250, 0, 36" selected>Red</option>
+            <option value="1, 135, 73">Green</option>
+            <option value="2, 62, 138">Blue</option>
+            <option value="255,71,126">Pink</option>
+        </select>
+    </div>
+    <main id="container" class="test">
         <div class="squares">
             <div class="square"></div>
             <div class="square"></div>

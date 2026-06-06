@@ -1,3 +1,16 @@
+let rgb = "250, 0, 36" ;
+const checkbox = document.querySelector('#random');
+const selectBox = document.getElementById('select');
+// console.dir(selectBox.selectedOptions[0].value);
+        console.dir(checkbox.checked)
+
+
+selectBox.addEventListener('change', (e)=>{
+    rgb = selectBox.selectedOptions[0].value;
+    checkbox.checked = false;
+});
+
+
 const container = document.querySelector('#container');
 // const allSquares = document.querySelectorAll('.squares');
 
@@ -40,27 +53,40 @@ function colorRandom(){
     return Math.random()*256
 }
 
-container.addEventListener('mouseover', (e)=>{
-    // console.log(e.target);
+container.addEventListener('click', (e)=>{
     // value = e.target.style.backgroundColor;
     // console.dir(e.target.style)
-    let element = e.target;
-    let style = window.getComputedStyle(element);
-    let value = style.backgroundColor;
-    // console.log(value);
+    if (e.target.classList[0] == 'square') {
+        let element = e.target;
+        console.dir(element)
+        let style = window.getComputedStyle(element);
+        console.dir(style)
+        let value = style.backgroundColor;
+        console.log(value);
 
-    const values = value.match(/\d+(\.\d+)?/g); 
-    const r = parseInt(values[0]);
-    const g = parseInt(values[1]);
-    const b = parseInt(values[2]);
-    let a = parseFloat(values[3] || 1); // Defaults to 1 if it was just "rgb()"
+        const values = value.match(/\d+(\.\d+)?/g); 
+        const r = parseInt(values[0]);
+        const g = parseInt(values[1]);
+        const b = parseInt(values[2]);
+        let a = parseFloat(values[3] || 1); // Defaults to 1 if it was just "rgb()"
 
-    a += 0.1;
+        a += 0.1;
 
-    // console.log(value.substring());
-    e.target.style.backgroundColor = 'rgba('+colorRandom()+', '+colorRandom()+', '+colorRandom()+', ' + a;
-    console.log(value);
+        // console.log(e.target.classList);
+        let color;
+        if (checkbox.checked == true) 
+            color = 'rgba('+colorRandom()+', '+colorRandom()+', '+colorRandom()+', ' + a +')';
+        else
+            color = 'rgba('+ rgb +', ' + a +')';
+
+        console.log(color);
+        e.target.style.backgroundColor = color;
+        // console.log(value);
+
+    }
 });
+
+
 
 // extra
     // const Sqs = document.querySelectorAll('.squares');
